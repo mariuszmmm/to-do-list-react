@@ -210,7 +210,9 @@ export const UserManagement = () => {
             id="invite-email"
             type="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+              setEmail(e.target.value)
+            }
             placeholder={t("userManagement.invite.placeholder")}
             required
             disabled={isInviting}

@@ -207,16 +207,23 @@ export const StorageSection = ({
                 {t("storage.creditsUsage", "Cloudinary Credits (Limit 25)")}
               </ProgressBarText>
               <ProgressBarText>
-                {Number(storageStats?.credits?.used || 0).toFixed(2)} /{" "}
-                {storageStats?.credits?.limit || 25} (
-                {Number(storageStats?.credits?.used_percent || 0).toFixed(1)}%)
+                {Math.max(0, Number(storageStats?.credits?.used || 0)).toFixed(2)}{" "}
+                / {storageStats?.credits?.limit || 25} (
+                {Math.max(
+                  0,
+                  Number(storageStats?.credits?.used_percent || 0),
+                ).toFixed(1)}
+                %)
               </ProgressBarText>
             </ProgressBarLabel>
             <ProgressBarTrack>
               <ProgressBarFill
-                $width={Math.min(
-                  Number(storageStats?.credits?.used_percent || 0),
-                  100,
+                $width={Math.max(
+                  0,
+                  Math.min(
+                    Number(storageStats?.credits?.used_percent || 0),
+                    100,
+                  ),
                 )}
                 $color={
                   Number(storageStats?.credits?.used_percent || 0) > 80

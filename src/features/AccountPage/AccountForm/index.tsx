@@ -154,7 +154,9 @@ export const AccountForm = () => {
           name="login"
           autoComplete="username"
           placeholder={t("form.inputPlaceholders.email")}
-          onChange={({ target }) => setEmail(target.value)}
+          onChange={({ target }: React.ChangeEvent<HTMLInputElement>) =>
+            setEmail(target.value)
+          }
           ref={emailInputRef}
           hidden={!!loggedUserEmail || accountMode === "accountSwitch"}
         />
@@ -184,13 +186,15 @@ export const AccountForm = () => {
                   ? "current-password"
                   : "off"
             }
-            onChange={({ target }) => setPassword(target.value)}
+            onChange={({ target }: React.ChangeEvent<HTMLInputElement>) =>
+              setPassword(target.value)
+            }
             ref={passwordInputRef}
           />
           <InputButton
             onMouseUp={() => setShowPassword(false)}
             onMouseDown={() => setShowPassword(true)}
-            onPointerDown={(e) => {
+            onPointerDown={(e: React.PointerEvent<HTMLButtonElement>) => {
               e.preventDefault();
               setShowPassword(!showPassword);
             }}

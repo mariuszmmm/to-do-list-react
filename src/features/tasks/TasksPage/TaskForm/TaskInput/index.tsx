@@ -31,7 +31,9 @@ export const TaskInput = ({
         value={textAreaValue}
         name={name}
         placeholder={placeholder}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
+          onChange(e.target.value)
+        }
         onKeyDown={onKeyDown}
       />
     );
@@ -43,7 +45,9 @@ export const TaskInput = ({
       value={inputValue}
       name={name}
       placeholder={placeholder}
-      onChange={(e) => onChange(e.target.value)}
+      onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+        onChange(e.target.value)
+      }
       onKeyDown={onKeyDown}
     />
   );

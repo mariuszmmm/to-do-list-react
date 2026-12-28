@@ -89,7 +89,7 @@ export const EditableListName = () => {
           type="text"
           value={newName}
           placeholder={t("tasks.inputPlaceholder")}
-          onChange={({ target }) => {
+          onChange={({ target }: React.ChangeEvent<HTMLInputElement>) => {
             const value = target.value;
             if (value.length === 1) {
               setNewName(value.toUpperCase());

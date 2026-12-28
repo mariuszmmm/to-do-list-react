@@ -96,13 +96,15 @@ export const UserInvitationForm = ({ setStatus, setInvitedEmail }: Props) => {
             name="password"
             type={showPassword ? "text" : "password"}
             placeholder={t("form.inputPlaceholders.newPassword")}
-            onChange={({ target }) => setPassword(target.value)}
+            onChange={({ target }: React.ChangeEvent<HTMLInputElement>) =>
+              setPassword(target.value)
+            }
             ref={passwordInputRef}
           />
           <InputButton
             onMouseUp={() => setShowPassword(false)}
             onMouseDown={() => setShowPassword(true)}
-            onPointerDown={(e) => {
+            onPointerDown={(e: React.PointerEvent<HTMLButtonElement>) => {
               e.preventDefault();
               setShowPassword(!showPassword);
             }}

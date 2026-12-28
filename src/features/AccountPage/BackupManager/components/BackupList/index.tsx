@@ -92,7 +92,7 @@ export const BackupList: React.FC<BackupListProps> = ({
                 )}
               </BackupFileInfo>
               <RemoveButton
-                onClick={(e) => {
+                onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
                   e.stopPropagation();
                   handleDeleteBackupConfirmation(
                     file.id,

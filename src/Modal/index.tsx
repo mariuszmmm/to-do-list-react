@@ -46,7 +46,9 @@ export const Modal = () => {
       $clickable={isClickable}
     >
       <ModalContainer>
-        <ModalBody onClick={(e) => e.stopPropagation()}>
+        <ModalBody
+          onClick={(e: React.MouseEvent<HTMLDivElement>) => e.stopPropagation()}
+        >
           <ModalHeader>
             {(type === "info" || type === "yes/no") && (
               <CircleInfoIcon key="info-icon" />

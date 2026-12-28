@@ -98,7 +98,9 @@ export const ContactForm = () => {
           name="name"
           value={name}
           placeholder={t("sendMessage.placeholders.name")}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+            setName(e.target.value)
+          }
           required
         />
       </FieldWrapper>
@@ -109,7 +111,9 @@ export const ContactForm = () => {
           name="email"
           value={email}
           placeholder={t("sendMessage.placeholders.email")}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+            setEmail(e.target.value)
+          }
           required
         />
       </FieldWrapper>
@@ -119,7 +123,9 @@ export const ContactForm = () => {
           name="message"
           value={message}
           placeholder={t("sendMessage.placeholders.message")}
-          onChange={(e) => setMessage(e.target.value)}
+          onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
+            setMessage(e.target.value)
+          }
           required
         />
       </FieldWrapper>

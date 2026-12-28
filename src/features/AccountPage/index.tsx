@@ -140,7 +140,7 @@ const AccountPage = () => {
   const renderToggleButton = (isOpen: boolean, onClick: () => void) => (
     <CollapseButton
       type="button"
-      onClick={(e) => {
+      onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
         e.stopPropagation();
         onClick();
       }}

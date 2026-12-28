@@ -88,9 +88,9 @@ export const getCloudinaryUsage = async () => {
         ).toFixed(2),
       },
       credits: {
-        used: usage.credits?.usage || 0,
+        used: Math.max(0, usage.credits?.usage || 0),
         limit: usage.credits?.limit || 0,
-        used_percent: usage.credits?.used_percent || 0,
+        used_percent: Math.max(0, usage.credits?.used_percent || 0),
       },
       requests: {
         used: usage.requests?.usage || 0,
@@ -101,10 +101,10 @@ export const getCloudinaryUsage = async () => {
         limit: usage.requests?.limit || usage.impressions?.limit || 0,
       },
       credit_breakdown: {
-        transformations: usage.transformations?.credits_usage || 0,
-        bandwidth: usage.bandwidth?.credits_usage || 0,
-        storage: usage.storage?.credits_usage || 0,
-        impressions: usage.impressions?.credits_usage || 0,
+        transformations: Math.max(0, usage.transformations?.credits_usage || 0),
+        bandwidth: Math.max(0, usage.bandwidth?.credits_usage || 0),
+        storage: Math.max(0, usage.storage?.credits_usage || 0),
+        impressions: Math.max(0, usage.impressions?.credits_usage || 0),
       },
     };
   } catch (error: any) {

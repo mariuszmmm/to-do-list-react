@@ -1,6 +1,10 @@
 [build]
   functions = "netlify/functions"
 
+[dev]
+  command = "npx react-scripts start"
+  targetPort = 3000
+
 [[redirects]]
   from = "https://to-do-list-typescript-react-test.netlify.app/*"
   to = "https://to-do-list.myprojects.pl/:splat"

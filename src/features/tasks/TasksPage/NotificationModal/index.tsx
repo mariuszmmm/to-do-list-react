@@ -367,7 +367,9 @@ export const NotificationModal = () => {
   return (
     <ModalBackground onClick={handleClose} $clickable>
       <ModalContainer>
-        <ModalBody onClick={(e) => e.stopPropagation()}>
+        <ModalBody
+          onClick={(e: React.MouseEvent<HTMLDivElement>) => e.stopPropagation()}
+        >
           <ModalHeader>
             <HeaderContent>
               {editingNotificationId
@@ -399,7 +401,9 @@ export const NotificationModal = () => {
                   ref={inputRef}
                   type="datetime-local"
                   value={date}
-                  onChange={(e) => setDate(e.target.value)}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                    setDate(e.target.value)
+                  }
                   required
                 />
               </RelativeWrapper>
@@ -582,7 +586,7 @@ const ScheduledNotificationItem = ({
           </EditButton>
           <RemoveButton
             type="button"
-            onClick={async (e) => {
+            onClick={async (e: React.MouseEvent<HTMLButtonElement>) => {
               e.stopPropagation();
               setIsHovered(false);
               await handleDeleteNotification(notif.id);
